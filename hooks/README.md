@@ -146,8 +146,11 @@ Anything else you add is treated as protected, like the rules. Keep it small.
 ## What the compaction handoff does
 
 `compact-handoff.txt` is printed before compaction, so Claude reads it while it is
-writing the summary. It asks for eight sections: mission, done, in flight, next
-steps, files touched, decisions and constraints, gotchas, open questions. It ends
+writing the summary. It asks for twelve sections: mission, the user's last ask
+word for word, done (with files and commit hashes), proof status (verified and
+unverified, each with its evidence), in flight, live state (repo, branch,
+uncommitted files, pending push), background work, next steps, decisions and
+constraints, gotchas, pending commitments, open questions. It ends
 by telling Claude to continue from NEXT STEPS without greeting or re-planning.
 Edit the form to suit your work. The structure is what matters: a summary that
 names exact file paths and the exact step in progress survives compaction far

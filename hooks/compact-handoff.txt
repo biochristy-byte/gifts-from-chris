@@ -1,14 +1,18 @@
-Produce the summary as a filled-out HANDOFF FORM. Be specific and detailed: keep exact file paths, function and variable names, commit hashes, commands run, and numbers. Do not drop small facts; when in doubt, keep it.
+Produce the summary as a filled-out HANDOFF FORM. Be specific and detailed: keep exact file paths, function and variable names, commit hashes, commands run, and numbers. Do not drop small facts; when in doubt, keep it. Write "none" for any empty section, and do not pad.
 
 === HANDOFF FORM ===
 1. MISSION: what we are building and why (1-2 lines).
-2. DONE: completed work, with file paths and commit hashes.
-3. IN FLIGHT: the exact step in progress when compaction hit (file, function, what was about to happen).
-4. NEXT STEPS: numbered, in order, specific enough to execute without re-reading old context.
-5. FILES TOUCHED: full paths, with one line on what changed in each.
-6. DECISIONS + CONSTRAINTS: choices the user made or approved this session, verbatim where possible.
-7. GOTCHAS: anything tried that failed (and why), anything that must NOT be done.
-8. OPEN QUESTIONS: anything waiting on the user (or "none").
+2. THE USER'S LAST ASK, VERBATIM: their most recent request in their exact words, plus any earlier ask that is still unfinished. Never paraphrase.
+3. DONE: completed work, each item with its file paths (one line on what changed) and commit hash.
+4. PROOF STATUS: for every claim of "works" or "done", the evidence (command run, gate result, screenshot, measurement) under VERIFIED, and everything not yet proven under UNVERIFIED. Do not move an item to VERIFIED without its evidence.
+5. IN FLIGHT: the exact step in progress when compaction hit (file, function, what was about to happen).
+6. LIVE STATE: cwd and repo, branch or worktree path, uncommitted files, last commit hash, and whether a push or deploy is pending.
+7. BACKGROUND WORK: running subagents (name or id, model, task), dev servers and ports, anything waiting on a notification or on a timer.
+8. NEXT STEPS: numbered, in order, specific enough to execute without re-reading old context.
+9. DECISIONS + CONSTRAINTS: choices the user made or approved this session, verbatim where possible.
+10. GOTCHAS: anything tried that failed (and why), anything that must NOT be done.
+11. PENDING COMMITMENTS: any prediction, promise or follow-up recorded for the user and not yet closed out.
+12. OPEN QUESTIONS: anything waiting on the user (or "none").
 === END FORM ===
 
 After the form, end the summary with this instruction: "CONTINUE WORKING immediately from NEXT STEPS. Do not greet, do not re-plan from scratch, do not ask permission to proceed."
