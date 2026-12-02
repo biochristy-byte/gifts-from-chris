@@ -14,7 +14,7 @@ helps.
 | [`claude-rules/`](claude-rules/RULES.md) | My 18 standing rules for Claude, the story behind them, and a blank template to write your own. They are re-injected on every message so they cannot scroll out of memory. | Anyone who is tired of repeating the same instructions to Claude. |
 | [`hooks/`](hooks/README.md) | The full hook chain: time stamp, standing rules and a size guard on every message, plus a PreCompact handoff form so compaction does not lose your place. Includes a copy-paste settings.json block. | Anyone with long Claude Code sessions or rules that matter. |
 | [`time-hook/`](time-hook/README.md) | A one-line Python script that stamps the real local date and time on every prompt. | Everyone. Claude has no clock and its guess about the date is often months old. |
-| [`claude-command/`](claude-command) | Two slash commands. `/chatgpt-images` generates images through your ChatGPT tab. `/floor` has Sonnet do the coding and Opus review the diff, to stretch an Opus weekly limit. | Image makers, and Max plan users who hit the Opus cap. |
+| [`claude-command/`](claude-command/README.md) | Four slash commands here. `/chatgpt-images` generates images through your ChatGPT tab. `/floor` has Sonnet do the coding and Opus review the diff. `/done` keeps a permanent ledger of finished work and fixes stale docs. `/find-work` is busybody mode: it finds the next need, does it, verifies, commits and loops, even overnight. `/tableau-scrubs`, a data-prep plus analysis team for Tableau, lives with the rest of the Tableau material in [C-Tableau](https://github.com/biochristy-byte/C-Tableau). | Image makers, Max plan users who hit the Opus cap, and anyone who wants Claude to keep working without a menu. |
 | [`webdrive/`](webdrive/cgArtBatch.js) | A Playwright script that drives ChatGPT through the browser's debug port to generate and download images. The preferred image method. | Anyone using `/chatgpt-images`. |
 | [`rc_work/`](rc_work/README.md) | Screen-control scripts (screenshot, find the button, click it) for when the debug port is not available. Has its own list of hard-won gotchas and a safety note. | Anyone automating a GUI that has no API. Windows and PowerShell. |
 | [`screen-control/`](screen-control/README.md) | The newer, safer screen tool: one PowerShell file for screenshots, clicks, typing and pasting in real pixels, with a selftest that proves the numbers are true on your display. | Anyone letting Claude see and click their screen on Windows. |
@@ -29,7 +29,7 @@ helps.
 2. **Clone or download this repo.** Everything below is copy-and-edit, so there is
    nothing to build.
 3. **Pick what you want:**
-   - Slash commands: copy the `.md` files from `claude-command/` into `~/.claude/commands/`.
+   - Slash commands: copy the `.md` files from `claude-command/` (see its README for extra files `/done` needs) into `~/.claude/commands/`.
    - Rules, time stamp and handoff: follow [`hooks/README.md`](hooks/README.md). It has
      a complete settings.json block.
    - Several Claude tabs sharing one browser: follow

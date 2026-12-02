@@ -1,0 +1,100 @@
+{
+  "version": "2026-11-02",
+  "principle": "A band can DISQUALIFY a track for a slot, never ELECT one. The listener's ear decides fit. Full evidence and grades: knowledge/regulation-and-games.md.",
+  "evidence_scale": {"strong": "meta-analysis or several converging controlled studies", "moderate": "one solid controlled study or a meta-analytic trend", "weak": "small samples, single study, theory or practitioner convention", "contested": "good studies disagree"},
+  "slots": {
+    "menu": {
+      "purpose": "Welcome and identity on title and menu screens; low stakes; players may read short menu text.",
+      "targets": {
+        "tempo_bpm": {"min": 60, "max": 125, "why": "Mid arousal: inviting without pushing. Tempo sets arousal regardless of style.", "evidence": "weak", "source": "Bernardi et al. 2006 Heart; Husain, Thompson & Schellenberg 2002"},
+        "integrated_lufs": {"min": -30, "max": -16, "why": "Fallback band only; defer to the loudness band learned from the game's own score. Whole-game mix convention is -23 console, -18 handheld.", "evidence": "weak", "source": "Sony ASWG recommendation via Taylor 2012 (designingsound.org)"},
+        "loudness_range_lu": {"max": 10, "why": "Wide swings on a screen players idle on read as jumps.", "evidence": "weak", "source": "Bernardi et al. 2009 Circulation (crescendos raise blood pressure)"},
+        "vocals_share_pct": {"max": 15, "why": "Menus carry short text; lyrics compete with reading.", "evidence": "weak", "source": "Vasilev, Kirkby & Angele 2018 (lyrical music distracts reading), applied loosely to short reading"},
+        "onsets_per_sec": {"max": 5, "why": "A busy menu loop fatigues players who park on it.", "evidence": "weak", "source": "Chmiel & Schubert 2017 (inverted-U liking with exposure); Worrall 2025 thesis (repetition fatigue)"}
+      }
+    },
+    "study_verbal": {
+      "purpose": "Gameplay loop under reading, question stems and verbal reasoning (MCAT CARS-style passages, NCLEX items).",
+      "targets": {
+        "vocals_share_pct": {"max": 5, "why": "Intelligible speech and lyrics are the largest source of reading and verbal-memory disruption; instrumental music is close to silence.", "evidence": "strong", "source": "Salame & Baddeley 1989; Vasilev, Kirkby & Angele 2018 meta-analysis; Shih, Huang & Chiang 2012; Cheah et al. 2022"},
+        "tempo_bpm": {"min": 55, "max": 100, "why": "Low-moderate arousal suits complex tasks; 60-80 BPM showed the largest stress effects; music tempo drives the tempo of behaviour.", "evidence": "moderate", "source": "de Witte et al. 2020 (60-80 BPM trend, p=.064); Gonzalez & Aiello 2019; Kampfe et al. 2011 (tempo to behaviour r=.40)"},
+        "integrated_lufs": {"min": -32, "max": -18, "why": "Quiet bed under reading; louder music hurt complex-task performance for most people. Fallback only; defer to the game's learned band.", "evidence": "weak", "source": "Gonzalez & Aiello 2019 (62 vs 78 dB); Sony ASWG via Taylor 2012"},
+        "loudness_range_lu": {"max": 6, "why": "Steady level means fewer changing states; crescendos raise blood pressure.", "evidence": "weak", "source": "Jones & Macken 1993 (changing-state); Bernardi et al. 2009 Circulation"},
+        "onsets_per_sec": {"max": 3, "why": "Each onset is a state change; changing-state sound disrupts serial and verbal memory.", "evidence": "weak", "source": "Jones & Macken 1993; Perham & Vizard 2011 (threshold is an inference, not measured)"},
+        "chord_changes_per_min": {"max": 15, "why": "Harmonic change is another changing-state stream; keep it slow under reading.", "evidence": "weak", "source": "Jones & Macken 1993 (mechanism); threshold is an engineering estimate"},
+        "percussive_share": {"max": 0.35, "why": "Strong transients are the most salient state changes and pull attention off text.", "evidence": "weak", "source": "Jones & Macken 1993; Kampfe et al. 2011 (reading r=-.11)"},
+        "brightness_hz": {"max": 2500, "why": "Bright timbre reads as higher arousal and sits in the speech-intelligibility band.", "evidence": "weak", "source": "Husain et al. 2002 (arousal route); threshold is an engineering estimate"},
+        "beat_regularity": {"min": 0.5, "why": "Predictable pulse lowers stress; irregular rhythm adds state changes.", "evidence": "weak", "source": "Schabert et al. c.2023 DFKI (constant tempo lowest stress); de Witte et al. 2020 discussion"}
+      },
+      "rules": [
+        {"if": {"mode": {"eq": "minor"}, "tempo_bpm": {"min": 95}}, "objection": "fast minor in a study loop", "evidence": "weak", "source": "Cassidy & MacDonald 2007 (high-arousal negative-affect music hurt performance, introverts most)"}
+      ]
+    },
+    "gameplay_action": {
+      "purpose": "Non-verbal action loop (canoe steering, arcade play) where motor timing matters and text load is low.",
+      "targets": {
+        "tempo_bpm": {"min": 85, "max": 140, "why": "Music tempo strongly sets the tempo of movement; 80 BPM immersed more than 120, and high-arousal experimenter music gave the worst driving-game results.", "evidence": "moderate", "source": "Kampfe et al. 2011 (r=.40); Rogers, Jorg & Weber 2019; Cassidy & MacDonald 2009"},
+        "integrated_lufs": {"min": -28, "max": -16, "why": "Sit under gameplay SFX, which carry feedback. Fallback only.", "evidence": "weak", "source": "Sony ASWG via Taylor 2012; Rogers et al. 2019 (SFX carry feedback)"},
+        "loudness_range_lu": {"max": 8, "why": "Room for phrasing without jump-scare swells.", "evidence": "weak", "source": "Bernardi et al. 2009 Circulation"},
+        "vocals_share_pct": {"max": 20, "why": "Non-verbal play tolerates some vocals, but prompts and feedback text still appear in study games.", "evidence": "weak", "source": "Vasilev et al. 2018 (lyrics hurt reading); Cheah et al. 2022"},
+        "onsets_per_sec": {"max": 7, "why": "Dense music can mask SFX feedback and raise arousal past the task's optimum.", "evidence": "weak", "source": "Gonzalez & Aiello 2019 (complex music vs task); estimate"},
+        "percussive_share": {"min": 0.15, "max": 0.75, "why": "A felt pulse supports motor timing; all-drum beds tire over long loops.", "evidence": "weak", "source": "Kampfe et al. 2011 (sports r=.15); Worrall 2025 thesis"},
+        "beat_regularity": {"min": 0.6, "why": "Motor entrainment needs a stable beat; changing tempo raised stress.", "evidence": "moderate", "source": "Hufschmitt, Cardon & Jacopin 2020; Schabert et al. c.2023 DFKI"}
+      }
+    },
+    "tension": {
+      "purpose": "Boss, timed round, or exam-pressure segment: raise arousal briefly, then release.",
+      "targets": {
+        "tempo_bpm": {"min": 100, "max": 155, "why": "Higher tempo raises breathing, heart rate and blood pressure; capped for anxious learners.", "evidence": "weak", "source": "Bernardi et al. 2006 Heart (tempo-linked arousal, 55-150 BPM tested)"},
+        "integrated_lufs": {"min": -26, "max": -14, "why": "Fuller than the bed, still under the game's ceiling. Fallback only.", "evidence": "weak", "source": "Sony ASWG via Taylor 2012"},
+        "loudness_range_lu": {"max": 10, "why": "Build by layering, not by sudden level jumps; blood pressure rises with crescendo size.", "evidence": "weak", "source": "Bernardi et al. 2009 Circulation"},
+        "vocals_share_pct": {"max": 10, "why": "Timed rounds in these games are usually reading rounds.", "evidence": "moderate", "source": "Vasilev et al. 2018; Shih et al. 2012"},
+        "onsets_per_sec": {"max": 9, "why": "Busy is the point, but past this it buries SFX and timer cues.", "evidence": "weak", "source": "estimate; Gonzalez & Aiello 2019"},
+        "brightness_hz": {"max": 4000, "why": "Harsh top end adds strain without adding tension.", "evidence": "weak", "source": "estimate"},
+        "beat_regularity": {"min": 0.6, "why": "Steady tempo with rising layers beats a tempo ramp; continuous ramps raised stress and hurt Tetris play.", "evidence": "moderate", "source": "Hufschmitt, Cardon & Jacopin 2020; Schabert et al. c.2023 DFKI"}
+      },
+      "rules": [
+        {"if": {"slot_context": {"eq": "quiz"}}, "objection": "tension during a reading question keeps vocals_share_pct max 5", "evidence": "strong", "source": "Vasilev et al. 2018"}
+      ]
+    },
+    "victory": {
+      "purpose": "Short reward stinger after a correct answer, a cleared level, or a streak.",
+      "targets": {
+        "tempo_bpm": {"min": 80, "max": 160, "why": "Brief and bright; tempo matters less for a few seconds of audio.", "evidence": "weak", "source": "convention; Bernardi et al. 2006"},
+        "integrated_lufs": {"min": -26, "max": -14, "why": "Audible over the bed without startling. Also check it sits no more than 3 LU above the bed it interrupts.", "evidence": "weak", "source": "Bernardi et al. 2009 Circulation; Sony ASWG tolerance +/-2 LU"},
+        "loudness_range_lu": {"max": 8, "why": "The reward is in the setup and resolution, not a level spike.", "evidence": "weak", "source": "Salimpoor et al. 2011 (anticipation and peak dopamine)"},
+        "vocals_share_pct": {"max": 25, "why": "A sung hit is acceptable in a stinger, but the next question follows fast.", "evidence": "weak", "source": "Vasilev et al. 2018 (applied loosely)"}
+      },
+      "rules": [
+        {"note": "Major mode is the convention for victory, not a gate.", "evidence": "weak", "source": "practitioner convention"}
+      ]
+    },
+    "cozy_recovery": {
+      "purpose": "Calm downtime: after a failure, between blocks, Sinus Creek drifting. Help the player recover.",
+      "targets": {
+        "tempo_bpm": {"min": 50, "max": 85, "why": "Slow tempo lowers heart rate and breathing; 60-80 BPM showed the largest stress effects; raga at 55 BPM gave the biggest heart-rate drop.", "evidence": "moderate", "source": "Bernardi et al. 2006 Heart; de Witte et al. 2020"},
+        "integrated_lufs": {"min": -34, "max": -20, "why": "Soft. Fallback only; defer to the game's learned band.", "evidence": "weak", "source": "Jiang et al. 2013 (sedative = slow, soft); Sony ASWG via Taylor 2012"},
+        "loudness_range_lu": {"max": 7, "why": "Gentle swells are fine; crescendos raise blood pressure.", "evidence": "weak", "source": "Bernardi et al. 2009 Circulation"},
+        "vocals_share_pct": {"max": 10, "why": "Downtime is not reading, but words pull attention back into thought.", "evidence": "weak", "source": "Salame & Baddeley 1989 (applied loosely)"},
+        "onsets_per_sec": {"max": 2.5, "why": "Sedative music has little rhythmic activity.", "evidence": "weak", "source": "Jiang et al. 2013 definition; Bernardi et al. 2006"},
+        "percussive_share": {"max": 0.25, "why": "Few transients; nothing that startles.", "evidence": "weak", "source": "Jiang et al. 2013 definition; startle literature"},
+        "brightness_hz": {"max": 2000, "why": "Darker, warmer timbre reads as lower arousal.", "evidence": "weak", "source": "estimate; Husain et al. 2002 (arousal route)"},
+        "chord_changes_per_min": {"max": 10, "why": "Slow harmonic rhythm keeps the bed predictable.", "evidence": "weak", "source": "estimate"}
+      },
+      "rules": [
+        {"if": {"mode": {"eq": "minor"}, "tempo_bpm": {"min": 85}}, "objection": "minor above 85 BPM in a recovery slot", "evidence": "weak", "source": "Garrido & Schubert 2013 (sad music can deepen low mood)"},
+        {"note": "Minor at slow tempo is allowed: solace, and an ISO matched start after failure.", "evidence": "contested", "source": "Saarikallio & Erkkila 2007; Starcke & von Georgi 2023"},
+        {"note": "A loudness swell of 8-12 s (about 5-7.5 per minute) can lead breathing toward 6 per minute.", "evidence": "weak", "source": "Leslie, Ghandeharioun, Zhou & Picard 2019 ACII"}
+      ]
+    }
+  },
+  "regulation": {
+    "iso_step": {"max_bpm_change_between_tracks": 15, "why": "ISO: match then shift gradually. No study measured a safe step size; 25 BPM steps raised stress compared with constant tempo, so steps are kept smaller.", "evidence": "weak", "source": "Starcke & von Georgi 2023 (ISO, contested by a 2026 n=193 null); Schabert et al. c.2023 DFKI"},
+    "loudness_step": {"max_lu_change_between_tracks": 3, "why": "Sony's mix tolerance is +/-2 LU; blood pressure rises with crescendo size.", "evidence": "weak", "source": "Sony ASWG via Taylor 2012; Bernardi et al. 2009 Circulation"},
+    "silence_gap": {"min_sec_before_calming_track": 2, "why": "Silence between pieces produced the lowest heart rate, breathing and blood pressure, below baseline.", "evidence": "moderate", "source": "Bernardi et al. 2006 Heart (2-minute pause); Bernardi et al. 2009 Circulation"},
+    "iso_path_length": {"min_tracks_from_matched_start": 2, "why": "The ISO effect was shown with a matched track followed by a target track.", "evidence": "weak", "source": "Starcke & von Georgi 2023"},
+    "breathing_swell": {"min_period_sec": 8, "max_period_sec": 12, "why": "Loudness swells at 6 per minute, or 75% of the player's breathing rate, slowed breathing and lowered heart rate.", "evidence": "weak", "source": "Leslie et al. 2019 ACII"},
+    "within_level_tempo_drift": {"max_bpm_change_within_level": 5, "why": "Continuous tempo ramps raised stress and, in Tetris, lowered performance. Raise intensity by layers.", "evidence": "moderate", "source": "Hufschmitt, Cardon & Jacopin 2020; Schabert et al. c.2023 DFKI"},
+    "recovery_after_failure": {"min_sec_calm_before_next_hard_block": 30, "why": "Music speeds autonomic recovery after a stressor more than it blunts the stress response.", "evidence": "weak", "source": "Thoma et al. 2013 PLoS One (alpha-amylase recovery); duration is an estimate"}
+  }
+}

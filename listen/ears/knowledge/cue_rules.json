@@ -1,0 +1,1080 @@
+{
+ "version": 1,
+ "created": "2026-11-02",
+ "companion_doc": "knowledge/features-to-emotion.md",
+ "dimensions": [
+  "arousal",
+  "valence",
+  "tension"
+ ],
+ "scale": "Each rule maps its feature to [-1, +1] by linear interpolation between anchors.low (-1) and anchors.high (+1), clipped. direction '+' keeps the sign, '-' flips it. A dimension score is the weight-normalized sum of its rules. Categorical rules use 'levels' instead of anchors.",
+ "how_to_use": [
+  "Report perceived (expressed) emotion only. Audio cannot measure felt emotion.",
+  "Arousal is well predicted from audio (R2 about 0.6 to 0.85 in the literature); valence is poorly predicted (R2 about 0.2 to 0.4 outside curated film music). Show valence with lower confidence than arousal.",
+  "Tension correlated -0.83 with valence in expert film-music ratings (Eerola et al 2009). Treat it as a derived reading, not independent evidence.",
+  "Cues combine mostly additively (Eerola et al 2013; Juslin & Lindstrom 2010), so a weighted sum is the base model; apply 'interactions' as labels and small adjustments on top.",
+  "Weights reflect relative cue importance in the literature, not regression coefficients for ears features. Calibrate against human ratings of the library before trusting absolute values."
+ ],
+ "confidence_model": {
+  "arousal": "moderate-high when tempo, onsets and loudness agree",
+  "valence": "low-moderate; multiply by mode confidence factor",
+  "tension": "low; largely the mirror of valence plus arousal",
+  "measured_on_deam": {
+   "n": 1802,
+   "engine_arousal_rho": 0.529,
+   "engine_valence_rho": 0.138,
+   "crowd_model_arousal_r": 0.813,
+   "crowd_model_valence_r": 0.768,
+   "listener_ceiling": {
+    "arousal": 0.849,
+    "valence": 0.798
+   },
+   "one_listener_vs_crowd_median": {
+    "arousal": 0.681,
+    "valence": 0.618
+   },
+   "note": "The crowd model is the headline reading; these rules are the explanation. Tension has no DEAM rating."
+  }
+ },
+ "rules": [
+  {
+   "feature": "mode",
+   "path": "key.key (parse 'major'/'minor' from the key string); confidence from key.confidence",
+   "type": "categorical",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.9,
+   "levels": {
+    "major": 1.0,
+    "minor": -1.0
+   },
+   "confidence_multiplier": {
+    "high": 1.0,
+    "medium": 0.6,
+    "low": 0.25
+   },
+   "evidence": "strong",
+   "sources": [
+    "Eerola et al 2013",
+    "Gabrielsson & Lindstrom 2010",
+    "Gomez & Danuser 2007",
+    "Webster & Weir 2005"
+   ],
+   "note": "Largest single cue in the factorial study (sr2 0.48 happy, 0.54 sad). Relative keys share every pitch, so a low-confidence key call is close to a coin flip between major and minor: the multiplier is what keeps this rule calibrated. Learned cue: weaker cross-culturally and absent before age 7-8.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.034,
+    "ci": [
+     -0.012,
+     0.078
+    ],
+    "partial_rho": 0.034,
+    "verdict": "null",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "mode",
+   "path": "key.key, key.confidence",
+   "type": "categorical",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.45,
+   "levels": {
+    "major": -1.0,
+    "minor": 1.0
+   },
+   "confidence_multiplier": {
+    "high": 1.0,
+    "medium": 0.6,
+    "low": 0.25
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Eerola et al 2009",
+    "Eerola et al 2013"
+   ],
+   "note": "Follows from the strong negative valence-tension correlation and minor mode's contribution to scary ratings.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.008,
+    "ci": [
+     -0.037,
+     0.054
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "tempo_bpm",
+   "path": "tempo_bpm",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.8,
+   "anchors": {
+    "low": 70,
+    "high": 140
+   },
+   "evidence": "strong",
+   "sources": [
+    "Juslin & Laukka 2003",
+    "Eerola et al 2013",
+    "Gomez & Danuser 2007",
+    "Schubert 2004",
+    "Bernardi et al 2006"
+   ],
+   "note": "Most consistent arousal cue across studies and also raises breathing and heart rate. librosa often halves or doubles tempo: if tempo_bpm < 80 and onsets_per_sec > 4, or tempo_bpm > 160 and onsets_per_sec < 2, suspect an octave error and lean on onsets_per_sec.",
+   "deam_replication": {
+    "n": 1801,
+    "rho": 0.088,
+    "ci": [
+     0.042,
+     0.132
+    ],
+    "partial_rho": 0.042,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "tempo_bpm",
+   "path": "tempo_bpm",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.35,
+   "anchors": {
+    "low": 70,
+    "high": 140
+   },
+   "evidence": "strong",
+   "sources": [
+    "Eerola et al 2013",
+    "Hunter et al 2008",
+    "Webster & Weir 2005"
+   ],
+   "note": "Fast leans happy, slow leans sad (sr2 0.12 happy, 0.21 sad), but well behind mode. Do not let tempo override a confident minor key: see the fast+minor interaction.",
+   "deam_replication": {
+    "n": 1801,
+    "rho": 0.093,
+    "ci": [
+     0.046,
+     0.14
+    ],
+    "partial_rho": 0.052,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "tempo_bpm",
+   "path": "tempo_bpm",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.3,
+   "anchors": {
+    "low": 70,
+    "high": 150
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Ilie & Thompson 2006"
+   ],
+   "note": "Fast music was rated more tense as well as more energetic.",
+   "deam_replication": {
+    "n": 1801,
+    "rho": 0.011,
+    "ci": [
+     -0.038,
+     0.059
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "onsets_per_sec",
+   "path": "onsets_per_sec",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.7,
+   "anchors": {
+    "low": 1.2,
+    "high": 6.0
+   },
+   "evidence": "strong",
+   "sources": [
+    "Eerola et al 2013",
+    "Madison et al 2011",
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Anchors are the notes-per-second range Eerola et al 2013 used to code tempo (1.2 to 6 NPS), so this is the closest ears feature to their tempo manipulation. More robust than tempo_bpm to beat-tracker octave errors.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.362,
+    "ci": [
+     0.321,
+     0.402
+    ],
+    "partial_rho": 0.237,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "onsets_per_sec",
+   "path": "onsets_per_sec",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.2,
+   "anchors": {
+    "low": 1.2,
+    "high": 6.0
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Eerola et al 2013"
+   ],
+   "note": "Inherits the tempo-to-happiness effect. Small weight because event density also rises in angry and scary music.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.307,
+    "ci": [
+     0.256,
+     0.353
+    ],
+    "partial_rho": 0.128,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "integrated_lufs",
+   "path": "loudness.integrated_lufs",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.35,
+   "anchors": {
+    "low": -24,
+    "high": -10
+   },
+   "evidence": "strong",
+   "sources": [
+    "Schubert 2004",
+    "Ilie & Thompson 2006",
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Loudness is the dominant arousal cue WITHIN a piece (Schubert 2004). Weight is cut here because a file's integrated LUFS is mostly a mastering and normalization choice, and the game sets playback level. Measured 11/02: the 12 library tracks span only -15.2 to -13.7 LUFS, so between tracks this rule barely moves. Use per-section short-term loudness for in-track arousal.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.371,
+    "ci": [
+     0.33,
+     0.41
+    ],
+    "partial_rho": 0.233,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "integrated_lufs",
+   "path": "loudness.integrated_lufs",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.2,
+   "anchors": {
+    "low": -24,
+    "high": -10
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Ilie & Thompson 2006",
+    "Eerola et al 2013"
+   ],
+   "note": "Louder raised tension and scary ratings; softer raised peaceful ratings.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.106,
+    "ci": [
+     0.06,
+     0.154
+    ],
+    "partial_rho": null,
+    "verdict": "replicates",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "loudness_range_lu",
+   "path": "loudness.loudness_range_lu",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.15,
+   "anchors": {
+    "low": 3,
+    "high": 15
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003",
+    "de Fleurian & Pearce 2021"
+   ],
+   "note": "Much sound-level variability marks anger and fear; little marks sadness and tenderness. LRA measures spread, not shape: a crescendo and random hits can share a value.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.072,
+    "ci": [
+     -0.118,
+     -0.026
+    ],
+    "partial_rho": null,
+    "verdict": "contradicted",
+    "target": "proxy (A-V)/2"
+   },
+   "weight_before_deam": 0.3
+  },
+  {
+   "feature": "loudness_range_lu",
+   "path": "loudness.loudness_range_lu",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.0,
+   "anchors": {
+    "low": 3,
+    "high": 15
+   },
+   "evidence": "weak",
+   "sources": [
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Variability belongs to the high-arousal emotions (anger, fear), but a quiet piece with one loud climax also scores high. Small weight.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.368,
+    "ci": [
+     -0.408,
+     -0.329
+    ],
+    "partial_rho": -0.216,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.15
+  },
+  {
+   "feature": "brightness_hz",
+   "path": "brightness_hz",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.5,
+   "anchors": {
+    "low": 600,
+    "high": 2800
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003",
+    "Eerola, Ferrer & Alluri 2012",
+    "Schubert 2004"
+   ],
+   "note": "High-frequency energy marks anger and, to a lesser degree, happiness; little marks sadness and tenderness. Anchors bracket the library as measured 11/02 (12 tracks, 579 to 2410 Hz, median about 1300).",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.579,
+    "ci": [
+     0.542,
+     0.612
+    ],
+    "partial_rho": 0.381,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "brightness_hz",
+   "path": "brightness_hz",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.25,
+   "anchors": {
+    "low": 600,
+    "high": 2800
+   },
+   "evidence": "weak",
+   "sources": [
+    "Eerola et al 2013",
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Brighter timbre lowered peaceful ratings (sr2 0.13). Inference to tension is indirect.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.091,
+    "ci": [
+     0.043,
+     0.136
+    ],
+    "partial_rho": null,
+    "verdict": "replicates",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "brightness_hz",
+   "path": "brightness_hz",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.1,
+   "anchors": {
+    "low": 600,
+    "high": 2800
+   },
+   "evidence": "contested",
+   "sources": [
+    "Eerola et al 2013",
+    "Eerola, Ferrer & Alluri 2012"
+   ],
+   "note": "Darker timbre helped sad ratings, brighter hurt peaceful ratings: the valence direction depends on which emotion is in play. Near-zero weight on purpose.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.553,
+    "ci": [
+     0.518,
+     0.586
+    ],
+    "partial_rho": 0.327,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "percussive_share",
+   "path": "percussive_share",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.2,
+   "anchors": {
+    "low": 0.05,
+    "high": 0.45
+   },
+   "evidence": "weak",
+   "sources": [
+    "Gomez & Danuser 2007",
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Accentuation and rhythmic articulation were the structural features most tied to physiological arousal. HPSS energy share is a proxy for accent strength, not a validated measure. 11/02/2026: regraded weak and reweighted 0.45 to 0.2 to match features-to-emotion.md, which calls percussive_share and the drums stem share unvalidated proxies (weak). It and drums_pct measure one cue, so they share one budget of 0.3. Drumless orchestral intensity is invisible to this cue.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.488,
+    "ci": [
+     0.451,
+     0.521
+    ],
+    "partial_rho": 0.283,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "beat_regularity",
+   "path": "beat_regularity",
+   "dimension": "tension",
+   "direction": "-",
+   "weight": 0.15,
+   "anchors": {
+    "low": 0.85,
+    "high": 0.99
+   },
+   "evidence": "weak",
+   "sources": [
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Timing irregularity marks fear (and some sadness and anger); regularity marks happiness and tenderness. Warning: on quantized game music this feature saturates (the 12 library tracks measured 11/02 span only 0.946 to 0.983), so it carries little information. It cannot see syncopation, which is the rhythmic cue that matters for pleasure.",
+   "deam_replication": {
+    "n": 1801,
+    "rho": -0.023,
+    "ci": [
+     -0.069,
+     0.023
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "chord_changes_per_min",
+   "path": "chord_changes_per_min",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.0,
+   "anchors": {
+    "low": 6,
+    "high": 40
+   },
+   "evidence": "weak",
+   "sources": [
+    "Gomez & Danuser 2007",
+    "Cheung et al 2019"
+   ],
+   "note": "No controlled study ties harmonic rhythm to arousal. Faster chord change plausibly reads as more active, and harmonic complexity sorts valence more than arousal. Also inflated by chord-detector flicker on noisy chroma.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.313,
+    "ci": [
+     -0.356,
+     -0.271
+    ],
+    "partial_rho": -0.182,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.15
+  },
+  {
+   "feature": "sample_peak_dbfs",
+   "path": "loudness.sample_peak_dbfs",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.0,
+   "anchors": {
+    "low": -6,
+    "high": 0
+   },
+   "evidence": "weak",
+   "sources": [],
+   "note": "Technical, not emotional. Kept with weight 0 so the schema covers every measured field. Use it only as a clipping flag (>= -0.1 dBFS) and a brainstem-reflex hint when paired with sharp short-term loudness jumps.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.051,
+    "ci": [
+     0.002,
+     0.097
+    ],
+    "partial_rho": -0.017,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "drums_pct",
+   "path": "stems.stems.drums.energy_share_pct",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.1,
+   "anchors": {
+    "low": 5,
+    "high": 40
+   },
+   "evidence": "weak",
+   "sources": [
+    "Gomez & Danuser 2007",
+    "Madison et al 2011"
+   ],
+   "note": "Proxy for accent and beat salience. Overlaps percussive_share: if both are present, halve each weight to avoid double counting. 11/02/2026: 0.35 to 0.1; shares one 0.3 budget with percussive_share (same cue)."
+  },
+  {
+   "feature": "bass_pct",
+   "path": "stems.stems.bass.energy_share_pct",
+   "dimension": "valence",
+   "direction": "-",
+   "weight": 0.1,
+   "anchors": {
+    "low": 10,
+    "high": 50
+   },
+   "evidence": "contested",
+   "sources": [
+    "Eerola et al 2013",
+    "Ilie & Thompson 2006"
+   ],
+   "note": "Low register leaned scary and sad in Eerola et al 2013, yet Ilie & Thompson 2006 found lower-pitched music MORE pleasant. Bass energy share is a weak stand-in for register. Replace with a real register feature."
+  },
+  {
+   "feature": "vocals_pct",
+   "path": "stems.stems.vocals.energy_share_pct",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.1,
+   "anchors": {
+    "low": 0,
+    "high": 35
+   },
+   "evidence": "weak",
+   "sources": [
+    "Juslin & Laukka 2003",
+    "de Fleurian & Pearce 2021"
+   ],
+   "note": "Voice-likeness drives emotional contagion, and a voice entering is a chill trigger. A strong vocal also pulls attention, which matters more for loop wear (see loop_risk) than for arousal."
+  },
+  {
+   "feature": "other_pct",
+   "path": "stems.stems.other.energy_share_pct",
+   "dimension": "arousal",
+   "direction": "-",
+   "weight": 0.05,
+   "anchors": {
+    "low": 20,
+    "high": 80
+   },
+   "evidence": "weak",
+   "sources": [],
+   "note": "Mostly harmonic and melodic instruments. A high share with low drums usually means a pad or keys bed. No direct literature; near-zero weight, kept for completeness."
+  },
+  {
+   "feature": "clap_mood",
+   "path": "clap.tags.relative (z-scores across the library) else clap.tags.raw.mood",
+   "type": "tag_map",
+   "dimension": "valence",
+   "weight": 0.3,
+   "levels": {
+    "hopeful": 0.8,
+    "playful": 0.8,
+    "triumphant": 0.8,
+    "cozy": 0.6,
+    "silly": 0.6,
+    "peaceful": 0.5,
+    "dreamy": 0.2,
+    "epic": 0.2,
+    "mysterious": -0.4,
+    "tense": -0.6,
+    "melancholy": -0.8,
+    "dark": -0.9
+   },
+   "evidence": "weak",
+   "sources": [
+    "Zentner et al 2008"
+   ],
+   "note": "Mood words sit near GEMS categories. CLAP (laion/larger_clap_general) zero-shot scores have not been validated against human ratings on this library. Use relative z-scores, never raw cosines, which are compressed.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.459,
+    "ci": [
+     0.424,
+     0.495
+    ],
+    "partial_rho": 0.272,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "clap_mood",
+   "path": "clap.tags.relative else clap.tags.raw.mood",
+   "type": "tag_map",
+   "dimension": "arousal",
+   "weight": 0.25,
+   "levels": {
+    "epic": 0.9,
+    "triumphant": 0.8,
+    "tense": 0.6,
+    "playful": 0.5,
+    "silly": 0.4,
+    "hopeful": 0.2,
+    "mysterious": -0.1,
+    "dark": 0.0,
+    "melancholy": -0.6,
+    "dreamy": -0.6,
+    "cozy": -0.7,
+    "peaceful": -0.9
+   },
+   "evidence": "weak",
+   "sources": [
+    "Zentner et al 2008"
+   ],
+   "note": "Same caveat as above.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.464,
+    "ci": [
+     0.428,
+     0.501
+    ],
+    "partial_rho": 0.311,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "clap_energy",
+   "path": "clap.tags.relative else clap.tags.raw.energy",
+   "type": "tag_map",
+   "dimension": "arousal",
+   "weight": 0.3,
+   "levels": {
+    "very calm": -1.0,
+    "calm and steady": -0.5,
+    "upbeat and driving": 0.5,
+    "intense and loud": 1.0
+   },
+   "evidence": "weak",
+   "sources": [],
+   "note": "Direct zero-shot read of arousal. Useful as a cross-check on the acoustic arousal score: disagreement flags a track for a listen.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.446,
+    "ci": [
+     0.405,
+     0.487
+    ],
+    "partial_rho": 0.302,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "clap_mood",
+   "path": "clap.tags.relative else clap.tags.raw.mood",
+   "type": "tag_map",
+   "dimension": "tension",
+   "weight": 0.25,
+   "levels": {
+    "tense": 1.0,
+    "dark": 0.7,
+    "mysterious": 0.5,
+    "epic": 0.3,
+    "melancholy": 0.1,
+    "triumphant": 0.0,
+    "playful": -0.3,
+    "silly": -0.4,
+    "hopeful": -0.4,
+    "dreamy": -0.5,
+    "cozy": -0.8,
+    "peaceful": -1.0
+   },
+   "evidence": "weak",
+   "sources": [
+    "Zentner et al 2008"
+   ],
+   "note": "Same caveat as above.",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.029,
+    "ci": [
+     -0.015,
+     0.077
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  }
+ ],
+ "interactions": [
+  {
+   "id": "fast_major",
+   "when": {
+    "tempo_bpm": ">=115",
+    "mode": "major",
+    "key_confidence": "medium|high"
+   },
+   "label": "happy / joyful activation",
+   "effect": {
+    "valence": 0.1,
+    "arousal": 0.05
+   },
+   "evidence": "strong",
+   "sources": [
+    "Hunter, Schellenberg & Schimmack 2008",
+    "Hunter, Schellenberg & Schimmack 2010",
+    "Eerola et al 2013"
+   ],
+   "note": "Cues agree, so readings are consistent. Additive model already captures most of this; the bump is small."
+  },
+  {
+   "id": "slow_minor",
+   "when": {
+    "tempo_bpm": "<=85",
+    "mode": "minor",
+    "key_confidence": "medium|high"
+   },
+   "label": "sad",
+   "effect": {
+    "valence": -0.1,
+    "arousal": -0.05
+   },
+   "evidence": "strong",
+   "sources": [
+    "Hunter, Schellenberg & Schimmack 2008",
+    "Eerola et al 2013"
+   ],
+   "note": "Sadness is the best-decoded emotion in music performance (pi 0.93, Juslin & Laukka 2003)."
+  },
+  {
+   "id": "fast_minor",
+   "when": {
+    "tempo_bpm": ">=115",
+    "mode": "minor",
+    "key_confidence": "medium|high"
+   },
+   "label": "MIXED: happy and sad at once; agitated or driving",
+   "effect": {
+    "valence": 0.0,
+    "tension": 0.1
+   },
+   "flag": "mixed_affect",
+   "evidence": "moderate",
+   "sources": [
+    "Hunter, Schellenberg & Schimmack 2008",
+    "Hunter, Schellenberg & Schimmack 2010"
+   ],
+   "note": "Listeners report both feelings, not a midpoint. Report as mixed instead of averaging to neutral valence."
+  },
+  {
+   "id": "slow_major",
+   "when": {
+    "tempo_bpm": "<=85",
+    "mode": "major",
+    "key_confidence": "medium|high"
+   },
+   "label": "MIXED: tender, peaceful, wistful",
+   "effect": {
+    "tension": -0.1
+   },
+   "flag": "mixed_affect",
+   "evidence": "moderate",
+   "sources": [
+    "Hunter, Schellenberg & Schimmack 2008",
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Slow, soft, legato, dark and major matches the tenderness profile in Juslin & Laukka 2003 Table 11."
+  },
+  {
+   "id": "anger_profile",
+   "when": {
+    "tempo_bpm": ">=120",
+    "integrated_lufs": ">=-14",
+    "brightness_hz": ">=2000",
+    "percussive_share": ">=0.3"
+   },
+   "label": "aggressive / angry",
+   "effect": {
+    "valence": -0.15,
+    "tension": 0.2
+   },
+   "evidence": "strong",
+   "sources": [
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Fast, loud, bright, sharp attacks, much level variability. Thresholds are ears design choices, not literature values."
+  },
+  {
+   "id": "fear_profile",
+   "when": {
+    "mode": "minor",
+    "onsets_per_sec": ">=3.5",
+    "integrated_lufs": "<=-20",
+    "loudness_range_lu": ">=10"
+   },
+   "label": "fearful / anxious",
+   "effect": {
+    "valence": -0.15,
+    "tension": 0.2
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003"
+   ],
+   "note": "Fast, mostly soft, highly variable level, irregular timing. Thresholds are ears design choices."
+  },
+  {
+   "id": "tender_vs_sad",
+   "when": {
+    "tempo_bpm": "<=85",
+    "integrated_lufs": "<=-18",
+    "brightness_hz": "<=1200"
+   },
+   "label": "tender if major, sad if minor",
+   "effect": {
+    "arousal": -0.1
+   },
+   "evidence": "strong",
+   "sources": [
+    "Juslin & Laukka 2003",
+    "Eerola et al 2013"
+   ],
+   "note": "Tenderness and sadness share almost every acoustic cue; mode is what separates them. With low key confidence, report 'tender or sad' instead of picking one."
+  },
+  {
+   "id": "low_key_confidence",
+   "when": {
+    "key_confidence": "low"
+   },
+   "label": "valence uncertain",
+   "effect": {},
+   "flag": "valence_low_confidence",
+   "evidence": "strong",
+   "sources": [
+    "Eerola et al 2013",
+    "Aljanaki, Yang & Soleymani 2017"
+   ],
+   "note": "Mode carries most of the valence signal ears can measure. Without it, valence rests on weak cues. Say so in the summary."
+  },
+  {
+   "id": "cue_conflict_arousal",
+   "when": {
+    "acoustic_arousal_vs_clap_energy": "sign disagreement and |difference| >= 0.6"
+   },
+   "label": "check by ear",
+   "effect": {},
+   "flag": "needs_listen",
+   "evidence": "weak",
+   "sources": [],
+   "note": "Two independent arousal reads disagreeing is the cheapest error detector the tool has."
+  }
+ ],
+ "loop_risk": {
+  "why": "Under incidental listening liking rises with exposure; under focused listening it rises then falls (Szpunar, Schellenberg & Pliner 2004). Anything that pulls a player into focused listening speeds loop fatigue. Complexity follows an inverted U (Berlyne 1971; Chmiel & Schubert 2017: 50 of 57 studies compatible).",
+  "evidence": "moderate for the exposure curve; weak for game-specific fatigue (no controlled study found)",
+  "signals": [
+   {
+    "signal": "loop_length_s",
+    "path": "duration_s",
+    "direction": "longer is safer",
+    "note": "Short loops repeat more often per session."
+   },
+   {
+    "signal": "distinct_sections",
+    "path": "sections",
+    "direction": "more is safer, up to a point",
+    "note": "Variety inside the loop lowers felt repetition."
+   },
+   {
+    "signal": "salient_events_per_min",
+    "path": "loudness.short_term.lufs jumps >= 6 LU within 3 s, plus stem entrances from stems.stems.*.present_spans_s",
+    "direction": "more raises fatigue risk",
+    "note": "Attention grabbers move listening from incidental to focused."
+   },
+   {
+    "signal": "lead_prominence",
+    "path": "stems.stems.vocals.energy_share_pct and stems.stems.other.energy_share_pct",
+    "direction": "a dominant lead raises risk",
+    "note": "A strong hook is what players learn to dread hearing again."
+   },
+   {
+    "signal": "seam_cleanliness",
+    "path": "game-music skill seam check",
+    "direction": "any click or level jump raises risk",
+    "note": "A seam artifact pulls attention once per loop."
+   }
+  ]
+ },
+ "recommended_new_features": [
+  {
+   "feature": "roughness",
+   "dimension": [
+    "valence",
+    "tension"
+   ],
+   "priority": 1,
+   "why": "Roughness aversion appears even in listeners with little Western exposure (McDermott et al 2016), unlike consonance preference, and roughness appeared in the anger model of Eerola et al 2009. It is the best audio-level valence cue ears lacks. Preference for dissonance is an inverted U (Lahdelma & Eerola 2016), so map mid values to neutral.",
+   "how": "Per frame of librosa.stft on the harmonic part (librosa.effects.hpss), pick the top 20 spectral peaks (librosa.util.peak_pick or scipy.signal.find_peaks on magnitude). For every peak pair sum the Plomp-Levelt / Sethares dissonance curve: d = a1*a2*(exp(-3.5*s*df) - exp(-5.75*s*df)), s = 0.24/(0.021*fmin + 19). Median over frames. Calibrate anchors on the library."
+  },
+  {
+   "feature": "pitch_register_midi",
+   "dimension": [
+    "valence",
+    "tension"
+   ],
+   "priority": 1,
+   "why": "Register was the third most important cue in Eerola et al 2013 and the largest structural cue for scary (low register, sr2 0.15). High pitch goes with happiness, low with sadness (Juslin & Laukka 2003). bass_pct is a poor stand-in.",
+   "how": "librosa.pyin on the 'other' stem (or vocals when present), fmin=librosa.note_to_hz('C2'), fmax=librosa.note_to_hz('C7'). Report median and 10th-90th percentile range of voiced frames as MIDI via librosa.hz_to_midi. Range also gives pitch variability (much variability: anger and happiness; little: sadness and tenderness)."
+  },
+  {
+   "feature": "articulation_ratio",
+   "dimension": [
+    "arousal",
+    "valence"
+   ],
+   "priority": 2,
+   "why": "Staccato marks happiness, anger and fear; legato marks sadness and tenderness, one of the most consistent findings in performance studies (Juslin & Laukka 2003, Table 9).",
+   "how": "From librosa.feature.rms on the harmonic part (hop 256), for each inter-onset interval from librosa.onset.onset_detect measure the fraction of the interval where RMS stays above 50 percent of the onset peak. Median ratio near 1 is legato, near 0.25 staccato (the levels Eerola et al 2013 used)."
+  },
+  {
+   "feature": "attack_slope",
+   "dimension": [
+    "arousal"
+   ],
+   "priority": 2,
+   "why": "Fast attacks mark anger and happiness; slow attacks sadness and tenderness (Juslin & Laukka 2003). Attack slope was a top predictor for instrument-sound affect (Eerola, Ferrer & Alluri 2012).",
+   "how": "librosa.onset.onset_strength envelope; for each detected onset take the rise from 10 to 90 percent of the local peak within the preceding 80 ms, in dB per ms. Median over onsets."
+  },
+  {
+   "feature": "high_low_energy_ratio",
+   "dimension": [
+    "arousal"
+   ],
+   "priority": 3,
+   "why": "The feature the timbre literature actually used (Eerola, Ferrer & Alluri 2012; Juslin & Laukka 2003 'high-frequency energy'). Less sensitive than spectral centroid to a single bright instrument.",
+   "how": "From |librosa.stft|^2, energy above 1000 Hz divided by energy below 1000 Hz per frame (an alpha-ratio style split); median in dB."
+  },
+  {
+   "feature": "mode_strength",
+   "dimension": [
+    "valence"
+   ],
+   "priority": 1,
+   "why": "Mode is the strongest valence cue but ears reduces it to a binary call with a coarse confidence. A continuous majorness score lets valence degrade smoothly instead of flipping.",
+   "how": "Inside estimate_key, take the best major-profile correlation minus the best minor-profile correlation over all 12 tonics (Krumhansl-Kessler profiles on mean chroma). Positive is major-leaning. Also compute it per section to catch modal shifts."
+  },
+  {
+   "feature": "syncopation_index",
+   "dimension": [
+    "arousal",
+    "valence"
+   ],
+   "priority": 2,
+   "why": "Medium syncopation maximizes pleasure and urge to move (Witek et al 2014, inverted U). beat_regularity is saturated near 0.98 on quantized music and cannot see this.",
+   "how": "Build a 16th-note grid from librosa.beat.beat_track beats; weight each onset (from the percussive part) by metrical position (downbeat 0, off-16ths highest). Index = weighted share of onset strength landing on weak positions with no onset on the next stronger position. Map with an inverted-U for pleasure."
+  },
+  {
+   "feature": "pulse_clarity",
+   "dimension": [
+    "arousal"
+   ],
+   "priority": 3,
+   "why": "Beat salience predicts groove (Madison et al 2011) and supports rhythmic entrainment, one of the BRECVEMA mechanisms ears can reach.",
+   "how": "librosa.feature.tempogram on onset_strength; ratio of the peak autocorrelation at the detected beat lag to the mean over lags. Median across frames."
+  },
+  {
+   "feature": "crescendo_events",
+   "dimension": [
+    "arousal"
+   ],
+   "priority": 2,
+   "why": "Crescendos, sudden loudness rises and new instrument entrances are the most reported chill triggers (de Fleurian & Pearce 2021). loudness_range_lu cannot tell a swell from random hits.",
+   "how": "From loudness.short_term.lufs (already measured), find runs where the 3 s loudness rises >= 6 LU over <= 8 s (crescendo) or >= 6 LU within 1-2 s (sudden). Count per minute and list times. Combine with stems present_spans_s entrance times."
+  },
+  {
+   "feature": "silence_fraction",
+   "dimension": [
+    "arousal",
+    "tension"
+   ],
+   "priority": 3,
+   "why": "When music stopped, heart rate, breathing and blood pressure fell below baseline (Bernardi, Porta & Sleight 2006). Rests are where a loop lets the player breathe.",
+   "how": "Fraction of librosa.feature.rms frames more than 30 dB below the track's 95th-percentile RMS."
+  },
+  {
+   "feature": "harmonic_surprise",
+   "dimension": [
+    "valence",
+    "tension"
+   ],
+   "priority": 3,
+   "why": "Pleasure peaks when a surprising chord follows a predictable context (Cheung et al 2019). Expectancy is a BRECVEMA mechanism partly reachable from the chord timeline.",
+   "how": "From the existing chords list, fit a bigram model over the track (or the library) and compute per-chord surprisal (-log2 p) and the entropy of the preceding context. Report mean surprisal and count of high-surprise-after-low-entropy events."
+  },
+  {
+   "feature": "self_similarity_repetition",
+   "dimension": [
+    "loop_risk"
+   ],
+   "priority": 2,
+   "why": "Exact repetition under focused listening drives the downturn of the exposure curve (Szpunar et al 2004); variety inside the loop delays it.",
+   "how": "librosa.segment.recurrence_matrix on beat-synced chroma plus MFCC; report the share of beats that have a near-exact repeat and the length of the longest repeated span in bars."
+  }
+ ]
+}

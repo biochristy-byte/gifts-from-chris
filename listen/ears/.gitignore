@@ -1,0 +1,11 @@
+__pycache__/
+*.log
+.venv/
+.venv-cuda/
+library/
+reference/deam/raw/
+reference/deam/download/
+reference/deam/MEMD_audio/
+reference/deam/lib/
+reference/deam/train_report.json
+knowledge/crowd_model.json

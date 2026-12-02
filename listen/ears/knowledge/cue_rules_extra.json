@@ -1,0 +1,348 @@
+{
+ "generated_by": "deam_apply.py (anchors) on ears.emotion.EXTRA_SPEC",
+ "rules": [
+  {
+   "feature": "mode_strength",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.6,
+   "anchors": {
+    "low": -0.1909,
+    "high": 0.26
+   },
+   "evidence": "strong",
+   "sources": [
+    "Eerola et al 2013 (mode largest valence cue); continuous form per recommended_new_features"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.03,
+    "ci": [
+     -0.015,
+     0.077
+    ],
+    "partial_rho": 0.031,
+    "verdict": "null",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "pitch_register_midi",
+   "dimension": "valence",
+   "direction": "+",
+   "weight": 0.175,
+   "anchors": {
+    "low": 46.21,
+    "high": 72.1
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003; contested for pleasantness (Ilie & Thompson 2006)"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.131,
+    "ci": [
+     -0.176,
+     -0.085
+    ],
+    "partial_rho": -0.043,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.35
+  },
+  {
+   "feature": "pitch_register_midi",
+   "dimension": "tension",
+   "direction": "-",
+   "weight": 0.35,
+   "anchors": {
+    "low": 46.21,
+    "high": 72.1
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Eerola et al 2013: low register largest structural cue for scary"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.056,
+    "ci": [
+     0.012,
+     0.101
+    ],
+    "partial_rho": null,
+    "verdict": "replicates",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "roughness",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.35,
+   "anchors": {
+    "low": 0.3971,
+    "high": 0.9553
+   },
+   "evidence": "moderate",
+   "sources": [
+    "McDermott et al 2016; Eerola et al 2009 anger model"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.043,
+    "ci": [
+     -0.002,
+     0.09
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  },
+  {
+   "feature": "roughness",
+   "dimension": "valence",
+   "direction": "-",
+   "weight": 0.0,
+   "anchors": {
+    "low": 0.3971,
+    "high": 0.9553
+   },
+   "evidence": "weak",
+   "sources": [
+    "Lahdelma & Eerola 2016: preference is an inverted U, so only a weak linear pull"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.195,
+    "ci": [
+     -0.239,
+     -0.151
+    ],
+    "partial_rho": -0.085,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.15
+  },
+  {
+   "feature": "high_low_energy_ratio_db",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.35,
+   "anchors": {
+    "low": -18.739,
+    "high": -4.501
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Eerola, Ferrer & Alluri 2012; Juslin & Laukka 2003 high-frequency energy"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.403,
+    "ci": [
+     0.363,
+     0.443
+    ],
+    "partial_rho": 0.244,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "attack_slope",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.35,
+   "anchors": {
+    "low": 26.712,
+    "high": 137.193
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003; Eerola, Ferrer & Alluri 2012"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.143,
+    "ci": [
+     0.095,
+     0.189
+    ],
+    "partial_rho": 0.055,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "articulation_ratio",
+   "dimension": "arousal",
+   "direction": "-",
+   "weight": 0.175,
+   "anchors": {
+    "low": 0.9019,
+    "high": 1.0
+   },
+   "evidence": "moderate",
+   "sources": [
+    "Juslin & Laukka 2003 Table 9: legato marks sadness and tenderness"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1790,
+    "rho": -0.158,
+    "ci": [
+     -0.208,
+     -0.113
+    ],
+    "partial_rho": -0.071,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.35
+  },
+  {
+   "feature": "pulse_clarity",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.15,
+   "anchors": {
+    "low": 3.0652,
+    "high": 6.3929
+   },
+   "evidence": "weak",
+   "sources": [
+    "Madison et al 2011 beat salience"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": 0.277,
+    "ci": [
+     0.234,
+     0.323
+    ],
+    "partial_rho": 0.146,
+    "verdict": "replicates",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "crescendo_events_per_min",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.0,
+   "anchors": {
+    "low": 0.0,
+    "high": 2.66
+   },
+   "evidence": "weak",
+   "sources": [
+    "de Fleurian & Pearce 2021; Bernardi et al 2009"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.348,
+    "ci": [
+     -0.389,
+     -0.304
+    ],
+    "partial_rho": -0.202,
+    "verdict": "contradicted",
+    "target": "crowd"
+   },
+   "weight_before_deam": 0.15
+  },
+  {
+   "feature": "silence_fraction",
+   "dimension": "arousal",
+   "direction": "-",
+   "weight": 0.15,
+   "anchors": {
+    "low": 0.0,
+    "high": 0.019
+   },
+   "evidence": "weak",
+   "sources": [
+    "Bernardi, Porta & Sleight 2006"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.027,
+    "ci": [
+     -0.069,
+     0.017
+    ],
+    "partial_rho": -0.067,
+    "verdict": "null",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "syncopation_index",
+   "dimension": "arousal",
+   "direction": "+",
+   "weight": 0.15,
+   "anchors": {
+    "low": 0.042,
+    "high": 0.4749
+   },
+   "evidence": "weak",
+   "sources": [
+    "Witek et al 2014 (inverted U for pleasure; linear for activity is weak)"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 1802,
+    "rho": -0.006,
+    "ci": [
+     -0.051,
+     0.04
+    ],
+    "partial_rho": 0.014,
+    "verdict": "null",
+    "target": "crowd"
+   }
+  },
+  {
+   "feature": "harmonic_surprise_bits",
+   "dimension": "tension",
+   "direction": "+",
+   "weight": 0.15,
+   "anchors": {
+    "low": 0.893,
+    "high": 2.16
+   },
+   "evidence": "weak",
+   "sources": [
+    "Cheung et al 2019; Huron 2006"
+   ],
+   "note": "anchors = DEAM p10/p90 over 1802 outside clips; weight from grade",
+   "deam_replication": {
+    "n": 864,
+    "rho": -0.068,
+    "ci": [
+     -0.14,
+     0.001
+    ],
+    "partial_rho": null,
+    "verdict": "null",
+    "target": "proxy (A-V)/2"
+   }
+  }
+ ],
+ "skipped": []
+}
